@@ -65,7 +65,6 @@ function EditorContent() {
   const [excelColumns, setExcelColumns] = useState<string[]>([]);
   const [excelRows, setExcelRows] = useState<any[]>([]);
   const [currentRowIndex, setCurrentRowIndex] = useState(0);
-  const [skipHeader, setSkipHeader] = useState(true);
   const [isExporting, setIsExporting] = useState(false);
 
   // Quy tắc đặt tên file
@@ -324,8 +323,7 @@ function EditorContent() {
     setIsExporting(true);
 
     try {
-      const startIndex = skipHeader ? 1 : 0;
-      const rowsToExport = excelRows.slice(startIndex);
+      const rowsToExport = excelRows;
 
       if (rowsToExport.length === 0) {
         alert("Không có dữ liệu để xuất sau khi bỏ qua header!");
@@ -775,16 +773,6 @@ function EditorContent() {
                   </div>
                   <p className="mt-1 text-[10px] italic text-slate-400">Định dạng: yymmdd_Cot1_Cot2.pdf</p>
                 </div>
-
-                <label className="flex cursor-pointer select-none items-start gap-2 text-xs leading-relaxed text-slate-600">
-                  <input
-                    type="checkbox"
-                    checked={skipHeader}
-                    onChange={(e) => setSkipHeader(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 text-teal-700 focus:ring-teal-500"
-                  />
-                  Bỏ qua dòng đầu tiên (Header / Tiêu đề cột)
-                </label>
 
                 <button
                   onClick={handleBatchExportPdfZip}
